@@ -1,10 +1,13 @@
 package Ui;
 
-import Model.Serie;
-import Model.Usuario;
+import Modelos.Serie;
+import Modelos.Usuario;
+
 import Service.ApiService;
 import Service.JsonService;
 
+import java.awt.Color;
+import javax.swing.JFrame;
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
@@ -24,8 +27,6 @@ public class TelaBuscaV2 extends JFrame {
 
     public TelaBuscaV2(Usuario usuario) {
         this.usuario = usuario;
-
-        setTitle("Netflix em Java");
         setSize(1050, 650);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -100,6 +101,39 @@ public class TelaBuscaV2 extends JFrame {
         painelBotoes.add(btnDesejo);
         painelBotoes.add(btnVerListas);
 
+        getContentPane().setBackground(TemasColors.FUNDO);
+
+        painelTopo.setBackground(TemasColors.PAINEL);
+        painelCentro.setBackground(TemasColors.PAINEL);
+        painelInfo.setBackground(TemasColors.PAINEL);
+        painelResultados.setBackground(TemasColors.PAINEL);
+        painelBotoes.setBackground(TemasColors.PAINEL);
+
+        titulo.setForeground(TemasColors.TEXTO);
+
+        lblNome.setForeground(TemasColors.TEXTO);
+        lblIdioma.setForeground(TemasColors.TEXTO);
+        lblNota.setForeground(TemasColors.TEXTO);
+        lblGeneros.setForeground(TemasColors.TEXTO);
+        lblStatus.setForeground(TemasColors.TEXTO);
+        lblEstreia.setForeground(TemasColors.TEXTO);
+        lblTermino.setForeground(TemasColors.TEXTO);
+        lblEmissora.setForeground(TemasColors.TEXTO);
+
+        txtPesquisa.setBackground(TemasColors.CAMPO);
+        txtPesquisa.setForeground(Color.BLACK);
+
+        listaResultados.setBackground(TemasColors.PAINEL);
+        listaResultados.setForeground(TemasColors.TEXTO);
+        listaResultados.setSelectionBackground(TemasColors.VERMELHO);
+        listaResultados.setSelectionForeground(TemasColors.TEXTO);
+
+        Tema.aplicar(btnPesquisar);
+        Tema.aplicar(btnFavorito);
+        Tema.aplicar(btnAssistida);
+        Tema.aplicar(btnDesejo);
+        Tema.aplicar(btnVerListas);
+
         add(painelTopo, BorderLayout.NORTH);
         add(painelCentro, BorderLayout.CENTER);
         add(painelBotoes, BorderLayout.SOUTH);
@@ -116,6 +150,7 @@ public class TelaBuscaV2 extends JFrame {
             }
         });
 
+        //função das mensagem que dos botões de aivsos
         btnFavorito.addActionListener(e -> {
             if (serieAtual != null) {
                 usuario.getFavoritos().add(serieAtual);
@@ -144,31 +179,6 @@ public class TelaBuscaV2 extends JFrame {
             TelaListas telaListas = new TelaListas(usuario);
             telaListas.setVisible(true);
         });
-    }
-
-    private void pesquisarSerie() {
-        try {
-            ApiService api = new ApiService();
-            String json = api.buscar(txtPesquisa.getText());
-
-            jsonResultados = JsonService.separarResultados(json);
-
-            modeloResultados.clear();
-
-            for (String item : jsonResultados) {
-                String nome = JsonService.pegarValor(item, "name");
-                modeloResultados.addElement(nome);
-            }
-
-            if (!jsonResultados.isEmpty()) {
-                listaResultados.setSelectedIndex(0);
-                carregarSerieNaTela(jsonResultados.get(0));
-            }
-
-        } catch (Exception erro) {
-            erro.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Erro ao buscar série.");
-        }
     }
 
     private void carregarSerieNaTela(String json) {
@@ -217,6 +227,32 @@ public class TelaBuscaV2 extends JFrame {
         } catch (Exception e) {
             lblImagem.setText("Imagem não encontrada");
             lblImagem.setIcon(null);
+        }
+    }
+
+    //integrção da class para buscar o Json para trazar a API
+    private void pesquisarSerie() {
+        try {
+            ApiService api = new ApiService();
+            String json = api.buscar(txtPesquisa.getText());
+
+            jsonResultados = JsonService.separarResultados(json);
+
+            modeloResultados.clear();
+
+            for (String item : jsonResultados) {
+                String nome = JsonService.pegarValor(item, "name");
+                modeloResultados.addElement(nome);
+            }
+
+            if (!jsonResultados.isEmpty()) {
+                listaResultados.setSelectedIndex(0);
+                carregarSerieNaTela(jsonResultados.get(0));
+            }
+
+        } catch (Exception erro) {
+            erro.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Erro ao buscar série.");
         }
     }
 }

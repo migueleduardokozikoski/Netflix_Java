@@ -1,4 +1,4 @@
-package Model;
+package Modelos;
 
 public class Serie {
     private String nome;

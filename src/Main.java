@@ -1,4 +1,4 @@
-import Model.Usuario;
+import Modelos.Usuario;
 import Service.JsonService;
 import Ui.TelaBuscaV2;
 

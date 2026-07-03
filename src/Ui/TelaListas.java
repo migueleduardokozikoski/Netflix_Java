@@ -1,11 +1,10 @@
 package Ui;
 
-import Model.Serie;
-import Model.Usuario;
+import Modelos.Serie;
+import Modelos.Usuario;
 
 import javax.swing.*;
 import java.awt.*;
-import java.security.Provider;
 import java.util.ArrayList;
 
 public class TelaListas extends JFrame {
@@ -36,19 +35,17 @@ public class TelaListas extends JFrame {
         JList<Serie> jList = new JList<>(modelo);
 
         JButton btnRemover = new JButton("Remover");
-        JButton btnNome = new JButton("Ordenar por Nome");
-        JButton btnStatus = new JButton("Ordenar por Status");
-        JButton btnEstreia = new JButton("Ordenar por Estreia");
-        JButton btnNota = new JButton("Ordenar por Estreia");
+        JButton btnNome = new JButton("Ordenar Nome");
+        JButton btnStatus = new JButton("Ordenar Status");
+        JButton btnEstreia = new JButton("Ordenar Estreia");
 
         JPanel painelBotoes = new JPanel(new GridLayout(4, 1));
         painelBotoes.add(btnNome);
-        painelBotoes.add(btnNota);
         painelBotoes.add(btnStatus);
         painelBotoes.add(btnEstreia);
         painelBotoes.add(btnRemover);
 
-
+        //botãos de separação na lista
         btnNome.addActionListener(e -> {
             lista.sort((s1, s2) -> s1.getNome().compareToIgnoreCase(s2.getNome()));
             atualizarModelo(modelo, lista);

@@ -29,7 +29,7 @@ public class JsonService {
 
         return json.substring(inicio, fim).trim();
     }
-    public static void salvarUsuario(Model.Usuario usuario) {
+    public static void salvarUsuario(Modelos.Usuario usuario) {
         try {
             System.out.println("Salvando usuário...");
             java.io.FileWriter writer = new java.io.FileWriter("usuario.json");
@@ -59,9 +59,9 @@ public class JsonService {
         }
     }
 
-    private static void salvarLista(java.io.FileWriter writer, java.util.ArrayList<Model.Serie> lista) throws java.io.IOException {
+    private static void salvarLista(java.io.FileWriter writer, java.util.ArrayList<Modelos.Serie> lista) throws java.io.IOException {
         for (int i = 0; i < lista.size(); i++) {
-            Model.Serie s = lista.get(i);
+            Modelos.Serie s = lista.get(i);
 
             writer.write("{");
             writer.write("\"nome\":\"" + s.getNome() + "\",");
@@ -79,12 +79,12 @@ public class JsonService {
             writer.write("\n");
         }
     }
-    public static Model.Usuario carregarUsuario() {
+    public static Modelos.Usuario carregarUsuario() {
         try {
             java.io.File arquivo = new java.io.File("usuario.json");
 
             if (!arquivo.exists()) {
-                return new Model.Usuario("Miguel");
+                return new Modelos.Usuario("Miguel");
             }
 
             java.util.Scanner leitor = new java.util.Scanner(arquivo);
@@ -97,7 +97,7 @@ public class JsonService {
             leitor.close();
 
             String nome = pegarValor(json, "nome");
-            Model.Usuario usuario = new Model.Usuario(nome);
+            Modelos.Usuario usuario = new Modelos.Usuario(nome);
 
             carregarLista(json, "favoritos", usuario.getFavoritos());
             carregarLista(json, "assistidas", usuario.getAssistidas());
@@ -107,10 +107,10 @@ public class JsonService {
 
         } catch (Exception e) {
             e.printStackTrace();
-            return new Model.Usuario("Miguel");
+            return new Modelos.Usuario("Miguel");
         }
     }
-    private static void carregarLista(String json, String nomeLista, java.util.ArrayList<Model.Serie> lista) {
+    private static void carregarLista(String json, String nomeLista, java.util.ArrayList<Modelos.Serie> lista) {
         int inicioLista = json.indexOf("\"" + nomeLista + "\":[");
 
         if (inicioLista == -1) {
@@ -133,7 +133,7 @@ public class JsonService {
                 item += "}";
             }
 
-            Model.Serie serie = new Model.Serie();
+            Modelos.Serie serie = new Modelos.Serie();
 
             serie.setNome(pegarValor(item, "nome"));
             serie.setIdioma(pegarValor(item, "idioma"));
